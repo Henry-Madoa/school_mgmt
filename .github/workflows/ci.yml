@@ -23,6 +23,8 @@ jobs:
     env:
       DATABASE_URL: postgresql://school:school@localhost:5432/school_test
       TEST_DATABASE_URL: postgresql://school:school@localhost:5432/school_test
+      # The CI database has no SSL; prisma.config.ts forces sslmode=require unless this is set.
+      DIRECT_DATABASE_URL: postgresql://school:school@localhost:5432/school_test?sslmode=disable
       SEED_DEMO_DATA: 'true'
     steps:
       - uses: actions/checkout@v4
